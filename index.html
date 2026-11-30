@@ -195,7 +195,7 @@ function top(){window.scrollTo({top:0,behavior:'instant'})}
 function show(v,title){mode='view';cat=v;B.className='view';document.getElementById('viewhead').hidden=false;document.getElementById('tbt').hidden=true;document.getElementById('vtitle').textContent=title;run();top()}
 function home(){mode='home';cat='';q.value='';B.className='home';document.getElementById('viewhead').hidden=true;document.getElementById('tbt').hidden=false;run();var g=document.getElementById('categories');if(g)g.scrollIntoView({behavior:'instant'})}
 function open(v,title){show(v,title);history.pushState({v:v,t:title},'')}
-document.querySelectorAll('a[data-cat]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open(a.dataset.cat,a.querySelector('h3').textContent)})});
+document.querySelectorAll('a[data-cat]:not(.pcard)').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open(a.dataset.cat,a.querySelector('h3').textContent)})});
 document.getElementById('back').addEventListener('click',function(){if(history.state&&history.state.v!==undefined&&mode=='view')history.back();else home()});
 window.addEventListener('popstate',function(e){if(e.state&&e.state.v!==undefined)show(e.state.v,e.state.t);else home()});
 q.addEventListener('input',function(){if(mode=='home'&&q.value.trim()){open('', 'نتائج البحث')}else run()});
